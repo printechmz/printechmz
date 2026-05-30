@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printech Multiservice | Soluções Profissionais em Impressão e Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="pageContent"></div>
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>Printech<span>Multiservice</span></h1>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+      
+        <li><a href="#" id="showPedidosLink">Pedidos</a></li>
+        <li><a href="#" id="showSuporteLink">Suporte</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <button class="login-btn" id="loginBtn"><i class="fas fa-user-circle"></i> Login</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section com fundo animado e mensagem de boas-vindas -->
+<section id="inicio" class="hero">
+  <div class="hero-slider">
+    <div class="slide slide1 active"></div>
+    <div class="slide slide2"></div>
+    <div class="slide slide3"></div>
+    <div class="slide slide4"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2 class="welcome-title">Bem-vindo à <span class="neon">Printech Multiservice</span></h2>
+    <p class="welcome-subtitle">Inovação, qualidade e tecnologia para transformar suas ideias em realidade.</p>
+    <div class="hero-buttons">
+      <a href="#servicos" class="btn-primary">Explorar Serviços</a>
+      <a href="https://wa.me/258861184416?text=Olá!%20Gostaria%20de%20um%20orçamento%20personalizado" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <!-- Seção Serviços com imagens reais + botão Solicitar Serviço -->
+  <section id="servicos">
+    <h2 class="section-title"><i class="fas fa-cogs"></i> Nossos Serviços</h2>
+    <div class="services-grid" id="servicesGrid"></div>
+  </section>
+
+  <!-- Dashboard moderno com estatísticas -->
+  <section>
+    <h2 class="section-title"><i class="fas fa-chart-line"></i> Painel de Controle</h2>
+    <div class="dashboard-stats" id="dashboardStats"></div>
+    <div class="quick-actions" id="quickActions"></div>
+  </section>
+
+  <!-- Módulos extras -->
+  <section>
+    <h2 class="section-title"><i class="fas fa-bolt"></i> Ferramentas Inteligentes</h2>
+    <div class="extra-grid">
+      <!-- Orçamento automático em MZN -->
+      <div class="module-card">
+        <h3><i class="fas fa-calculator"></i> Orçamento (MZN)</h3>
+        <div class="budget-form">
+          <label class="sr-only" for="servicoOrcamento">Serviço para orçamento</label>
+          <select id="servicoOrcamento">
+            <option value="impressao">Impressão Digital - 0.50 MZN/página</option>
+            <option value="encadernacao">Encadernação - 25.00 MZN</option>
+            <option value="cartao">Cartões de Visita (100 un) - 180.00 MZN</option>
+            <option value="digitalizacao">Digitalização - 0.30 MZN/página</option>
+            <option value="design">Design Gráfico - 400.00 MZN/hora</option>
+          </select>
+          <input type="number" id="quantidadeOrc" placeholder="Quantidade / páginas" value="1">
+          <button id="calcularOrcamentoBtn"><i class="fas fa-file-invoice-dollar"></i> Simular Orçamento</button>
+          <div id="resultOrcamento" class="budget-result"></div>
+        </div>
+      </div>
+
+      <!-- Upload de arquivos -->
+      <div class="module-card">
+        <h3><i class="fas fa-upload"></i> Envio de Arquivos</h3>
+        <div class="upload-area">
+          <i class="fas fa-cloud-upload-alt fa-2x"></i>
+          <p>Envie seu PDF, imagem ou documento</p>
+          <input type="file" id="fileInput" title="Selecionar arquivo">
+          <button id="fileUploadBtn" class="quick-btn"><i class="fas fa-folder-open"></i> Selecionar arquivo</button>
+        </div>
+        <div id="uploadStatus"></div>
+      </div>
+
+      <!-- Chat online simulado -->
+      <div class="module-card">
+        <h3><i class="fas fa-comment-dots"></i> Atendimento Rápido</h3>
+        <div class="chat-preview" id="chatMessages">
+          <div><span class="msg-user">Suporte:</span> Olá! Como podemos ajudar?</div>
+        </div>
+        <div class="chat-input-group">
+          <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+          <button id="sendChatBtn" class="quick-btn">Enviar</button>
+        </div>
+      </div>
+
+      <!-- Histórico de pedidos + notificações -->
+      <div class="module-card">
+        <h3><i class="fas fa-history"></i> Histórico de Pedidos <span id="notifCount" class="notification-badge">0</span></h3>
+        <div id="historicoLista" class="historico-lista"></div>
+        <button id="simularPedidoBtn" class="quick-btn full-width"><i class="fas fa-plus-circle"></i> Simular novo pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Contato com informações reais -->
+  <section id="contato" class="contact-section">
+    <h2 class="section-title"><i class="fas fa-address-card"></i> Fale Connosco</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <strong>Chamada:</strong> <a href="tel:+258841018008">84 101 8008</a></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/258861184416?text=Olá!%20Gostaria%20de%20informações%20sobre%20os%20serviços" target="_blank" rel="noopener noreferrer">+258 86 118 4416</a></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <strong>Email:</strong> <a href="mailto:narcisofulomino@gmail.com">narcisofulomino@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-user-tie"></i> <strong>Responsável:</strong> Narciso Fulomino</div>
+        <div class="social-links">
+          <a href="#" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe class="map-embed" title="Mapa de Maputo, Moçambique" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126868.18157579104!2d32.54385845!3d-25.9696246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee69b0f0e6a8a9d%3A0x9f9b2d1c2e8b3b0!2sMaputo%2C%20Mo%C3%A7ambique!5e0!3m2!1spt!2spt!4v1650000000000!5m2!1spt!2spt" width="100%" height="200" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Printech Multiservice — Impressao & Melhor Tecnologia . Gerido por Narciso Fulomino.</p>
+</footer>
+
+<!-- Toast de notificação -->
+<div id="notificacaoToast" class="toast-notification"></div>
+
+<!-- Modal de Login (simples) -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3><i class="fas fa-key"></i> Acesso à Área de Cliente</h3>
+    <form id="loginForm">
+      <input type="text" id="loginUser" placeholder="Usuário" required>
+      <input type="password" id="loginPass" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+      <p class="demo-hint">Demo: qualquer usuário/senha</p>
+    </form>
+  </div>
+</div>
+</div>
+
+<!-- Modal de Histórico de Pedidos -->
+<div id="pedidosModal" class="modal">
+  <div class="modal-content modal-historico">
+    <span class="close-modal-pedidos">&times;</span>
+    <h3><i class="fas fa-history"></i> Histórico de Pedidos</h3>
+    <div id="historicoModalLista" class="historico-lista"></div>
+    <button id="fecharPedidosModal" class="quick-btn modal-close-btn">Fechar</button>
+  </div>
+</div>
+
+<!-- Modal de Orçamento -->
+<div id="orcamentoModal" class="modal">
+  <div class="modal-content modal-orcamento">
+    <span class="close-modal-orcamento">&times;</span>
+    <h3><i class="fas fa-calculator"></i> Orçamento</h3>
+    <div id="orcamentoModalContent" class="orcamento-result"></div>
+    <button id="fecharOrcamentoModal" class="quick-btn modal-close-btn">Fechar</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
